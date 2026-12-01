@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block titulo %}Bienvenido al portal{% endblock %}
+
+{% block descripcion %}
+    <p>Accede o crea tu cuenta del TecNM Campus Apizaco.</p>
+{% endblock %}
+
+{% block contenido %}
+    {% if user.is_authenticated %}
+        <section class="auth-card auth-confirmation">
+            <p class="eyebrow">Sesión activa</p>
+            <h2>Hola, {{ user.get_username }}</h2>
+            <p>Ya iniciaste sesión en el portal del TecNM Campus Apizaco.</p>
+            {% if user.is_staff %}
+                <a class="btn btn-outline-primary mb-3" href="{% url 'usuarios:perfiles' %}">
+                    Administrar perfiles de usuario
+                </a>
+            {% endif %}
+            <form method="post" action="{% url 'usuarios:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </section>
+    {% else %}
+        <div class="auth-intro">
+            <span class="auth-mark" aria-hidden="true">TA</span>
+            <div>
+                <h2>TecNM Campus Apizaco</h2>
+                <p>Tu espacio para continuar con tus actividades académicas.</p>
+            </div>
+        </div>
+        <img
+            class="auth-hero-image"
+            src="https://img.magnific.com/vector-gratis/vector-diseno-degradado-colorido-pajaro_343694-2506.jpg?semt=ais_hybrid&amp;w=740&amp;q=80"
+            alt="Ilustración colorida de un ave para dar la bienvenida al portal"
+            loading="lazy"
+        >
+
+        <div class="auth-grid">
+            <section class="auth-card">
+                <p class="eyebrow">Qué bueno verte de nuevo</p>
+                <h2>Iniciar sesión</h2>
+                <p>Ingresa con tu nombre de usuario y contraseña.</p>
+                <form method="post" action="{% url 'usuarios:index' %}">
+                    {% csrf_token %}
+                    {% if login_form.non_field_errors %}
+                        <div class="form-errors" role="alert">{{ login_form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="form-field">
+                        <label for="{{ login_form.username.id_for_label }}">Nombre de usuario</label>
+                        {{ login_form.username }}
+                        {{ login_form.username.errors }}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ login_form.password.id_for_label }}">Contraseña</label>
+                        {{ login_form.password }}
+                        {{ login_form.password.errors }}
+                    </div>
+                    <button type="submit">Entrar a mi cuenta</button>
+                </form>
+            </section>
+
+            <section class="auth-card auth-card-accent">
+                <p class="eyebrow">¿Primera vez aquí?</p>
+                <h2>Crear cuenta</h2>
+                <p>Regístrate para crear tus credenciales de acceso al portal.</p>
+                <form method="post" action="{% url 'usuarios:registro' %}">
+                    {% csrf_token %}
+                    {% if register_form.non_field_errors %}
+                        <div class="form-errors" role="alert">{{ register_form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="form-field">
+                        <label for="{{ register_form.username.id_for_label }}">Nombre de usuario</label>
+                        {{ register_form.username }}
+                        {{ register_form.username.errors }}
+                        {% if register_form.username.help_text %}
+                            <small>{{ register_form.username.help_text }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ register_form.first_name.id_for_label }}">Nombre(s)</label>
+                        {{ register_form.first_name }}
+                        {{ register_form.first_name.errors }}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ register_form.last_name.id_for_label }}">Apellidos</label>
+                        {{ register_form.last_name }}
+                        {{ register_form.last_name.errors }}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ register_form.email.id_for_label }}">Correo electrónico</label>
+                        {{ register_form.email }}
+                        {{ register_form.email.errors }}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ register_form.password1.id_for_label }}">Contraseña</label>
+                        {{ register_form.password1 }}
+                        {{ register_form.password1.errors }}
+                        {% if register_form.password1.help_text %}
+                            <small>{{ register_form.password1.help_text }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ register_form.password2.id_for_label }}">Confirmar contraseña</label>
+                        {{ register_form.password2 }}
+                        {{ register_form.password2.errors }}
+                    </div>
+                    <button type="submit">Crear mi cuenta</button>
+                </form>
+            </section>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block titulo %}{{ page_title }}{% endblock %}
+
+{% block descripcion %}
+    <p>{{ page_description }}</p>
+{% endblock %}
+
+{% block contenido %}
+    <section class="card shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h2 class="h5 mb-0">{{ object }}</h2>
+        </div>
+        <dl class="card-body row mb-0">
+            {% for label, value in details %}
+                <dt class="col-sm-4 col-lg-3 text-secondary">{{ label }}</dt>
+                <dd class="col-sm-8 col-lg-9">
+                    {% if value is True %}
+                        <span class="badge text-bg-success">Sí</span>
+                    {% elif value is False %}
+                        <span class="badge text-bg-secondary">No</span>
+                    {% else %}
+                        {{ value|default_if_none:"—" }}
+                    {% endif %}
+                </dd>
+            {% endfor %}
+        </dl>
+        <div class="card-footer bg-white d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="{{ update_url }}">
+                <i class="fa-solid fa-pen-to-square me-1" aria-hidden="true"></i>Editar
+            </a>
+            <a class="btn btn-outline-danger" href="{{ delete_url }}">Eliminar</a>
+            <a class="btn btn-outline-secondary" href="{{ list_url }}">Volver al listado</a>
+        </div>
+    </section>
+{% endblock %}

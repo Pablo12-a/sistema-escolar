@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogos{% endblock %}
+
+{% block titulo %}Catálogos institucionales{% endblock %}
+
+{% block descripcion %}
+    <p>Información de consulta para la comunidad del TecNM Campus Apizaco.</p>
+{% endblock %}
+
+{% block contenido %}
+    <div class="table-heading">
+        <div>
+            <h2>Directorio de opciones</h2>
+            <p>Catálogos disponibles en el portal académico.</p>
+        </div>
+        <span class="table-count">{{ opciones|length }} catálogos</span>
+    </div>
+    <div class="table-scroll">
+        <table class="options-table">
+            <thead>
+                <tr>
+                    <th scope="col">Clave</th>
+                    <th scope="col">Catálogo</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Referencia</th>
+                    <th scope="col">Administrar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for opcion in opciones %}
+                    <tr>
+                        <td><span class="catalog-key">{{ opcion.clave }}</span></td>
+                        <td><strong>{{ opcion.nombre }}</strong></td>
+                        <td>{{ opcion.categoria }}</td>
+                        <td>{{ opcion.descripcion }}</td>
+                        <td><span class="status-pill">{{ opcion.estado }}</span></td>
+                        <td>{{ opcion.actualizacion }}</td>
+                        <td>
+                            {% if opcion.url %}
+                                <a class="btn btn-sm btn-outline-primary" href="{% url opcion.url %}">
+                                    {{ opcion.link_label|default:"Abrir" }}
+                                </a>
+                                {% if opcion.staff_only and not user.is_staff %}
+                                    <span class="d-block text-secondary small mt-1">Requiere acceso autorizado</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-secondary">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">No hay catálogos disponibles.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="table-note">Catálogos de referencia del TecNM Campus Apizaco.</p>
+{% endblock %}

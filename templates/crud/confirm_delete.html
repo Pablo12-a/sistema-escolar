@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block titulo %}{{ page_title }}{% endblock %}
+
+{% block descripcion %}
+    <p>{{ page_description }}</p>
+{% endblock %}
+
+{% block contenido %}
+    <section class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+            {% if blocked_message %}
+                <div class="alert alert-warning" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-1" aria-hidden="true"></i>{{ blocked_message }}
+                </div>
+            {% else %}
+                <div class="d-flex align-items-start gap-3">
+                    <span class="text-danger fs-3" aria-hidden="true">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </span>
+                    <div>
+                        <h2 class="h5">¿Confirmas que deseas eliminar este registro?</h2>
+                        <p class="mb-0">Se eliminará: <strong>{{ object }}</strong>. Esta acción no se puede deshacer.</p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                {% if not blocked_message %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-danger" type="submit">
+                            <i class="fa-solid fa-trash me-1" aria-hidden="true"></i>Confirmar eliminación
+                        </button>
+                    </form>
+                {% endif %}
+                <a class="btn btn-outline-secondary" href="{{ list_url }}">Volver al listado</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

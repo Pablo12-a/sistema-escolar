@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Tutorías{% endblock %}
+
+{% block titulo %}Tutorías{% endblock %}
+
+{% block descripcion %}
+    <p>El programa de tutorías acompaña a cada estudiante durante su formación académica. En este espacio se brinda orientación, seguimiento y apoyo para identificar necesidades, resolver dudas y favorecer el cumplimiento de sus metas escolares.</p>
+{% endblock %}
+
+{% block contenido %}
+    <h2>Acompañamiento académico</h2>
+    <p>Acércate a tu tutor para recibir orientación sobre tu avance, hábitos de estudio y los recursos de apoyo disponibles.</p>
+
+    <div class="row g-3 mt-2">
+        <div class="col-12 col-lg-6">
+            <section class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 card-title">Sesiones de tutoría</h3>
+                    <p class="card-text">Registra y consulta el seguimiento de cada sesión, incluyendo estudiante, tutor, fecha, tema y observaciones.</p>
+                    {% if user.is_staff %}
+                        <a class="btn btn-primary" href="{% url 'tutorias:sesiones' %}">
+                            Administrar sesiones
+                        </a>
+                    {% else %}
+                        <p class="small text-secondary mb-0">La administración de sesiones requiere una cuenta de personal autorizado.</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-6">
+            <section class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 card-title">Personal docente</h3>
+                    <p class="card-text">Consulta el directorio de tutores y sus áreas de especialidad.</p>
+                    {% if user.is_staff %}
+                        <a class="btn btn-outline-primary" href="{% url 'tutorias:personal' %}">
+                            Administrar personal
+                        </a>
+                    {% else %}
+                        <p class="small text-secondary mb-0">El directorio interno requiere una cuenta de personal autorizado.</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}

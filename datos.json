@@ -1,0 +1,353 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Administradores",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Encargados de inventario",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Cajeros",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Almacenistas",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$So1OodOBjAUWOdjReIP5zg$rUnmWsegtiQTqN7rDfsictLzx9zyKor5vWVIW9WsicE=",
+    "last_login": "2026-10-27T18:38:11.457Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@apizaco.tecnm.mx",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-09-22T18:06:54.559Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!mTAFZPZLdeAxgDOiAyAOdFgnrUHdwUySN39JUU43",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "administrador_1",
+    "first_name": "Administrador 1",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.523Z",
+    "groups": [
+      [
+        "Administradores"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!cdsIBx6OzBy06A4B3SsIxX8O5uGuXS56TgRq7wY3",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "administrador_2",
+    "first_name": "Administrador 2",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.527Z",
+    "groups": [
+      [
+        "Administradores"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!DhtlcqtSVZApA8hLgk2gsjgRY3IHIaQkT0yQ8mNu",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "encargado_1",
+    "first_name": "Encargado 1",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.530Z",
+    "groups": [
+      [
+        "Encargados de inventario"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!Mal7eobabpDUuhqRzlquzxniaQH75fxRJOTmNlTv",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "encargado_2",
+    "first_name": "Encargado 2",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.531Z",
+    "groups": [
+      [
+        "Encargados de inventario"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!NHcw0xVTRloDwtAGO1OKrk9Uu4SQ7gsI826UMNCX",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "cajero_1",
+    "first_name": "Cajero 1",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.533Z",
+    "groups": [
+      [
+        "Cajeros"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!o40eaF5m26VfHrIkF2ZVDb6kG7HlbHAVcNB5xvmO",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "cajero_2",
+    "first_name": "Cajero 2",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.534Z",
+    "groups": [
+      [
+        "Cajeros"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!yYYjQle6VF2Q3X0zE00jdyYCpbb8kC1tF5iU2OS0",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "almacenista_1",
+    "first_name": "Almacenista 1",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.536Z",
+    "groups": [
+      [
+        "Almacenistas"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "!fyK8FCYeHQPRW7PW2sVv02LT3ZsfXgzufxv8ZXZs",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "almacenista_2",
+    "first_name": "Almacenista 2",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-10-09T18:12:58.538Z",
+    "groups": [
+      [
+        "Almacenistas"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$JlFrA9as8xr3pAYoucsfJz$He4Vmj8N8qEMJHj8GzqWiz1ojSsqwKhuLfp7ZgUbZPg=",
+    "last_login": "2026-10-09T18:27:47.309Z",
+    "is_superuser": true,
+    "username": "jhon",
+    "first_name": "",
+    "last_name": "",
+    "email": "juanpabloescanorgoku@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-09T18:27:09.869Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$qCWovAX8VnZUqa7QVdLTT8$auESaUdxdYLxZxs6Mp0FkNqP7QJYRPMsVneepE+4JJg=",
+    "last_login": "2026-10-13T19:53:56.300Z",
+    "is_superuser": false,
+    "username": "jhon12",
+    "first_name": "Juan Pablo",
+    "last_name": "Tlilayatzi",
+    "email": "l22370809@apizaco.tecnm.mx",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-13T19:53:55.736Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "5o6joa6289t3jx880ojme10aiiq5v36l",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-xbuhpOcMltde4wBypDipEHeHSCmgfTPzXiLEba1h67yEKYuz0OL0u1FMD247yPfYbrNMc1uXieSuyIN2eZ0zPy-H-3dQY6_fetS6gIGCMSdr0SjwnE307A0CsVeaC4J1DlkVSuAdJiQaYNTWEQzi_QHTijdd:1xLm3n:puvR4cFLffQJY9bFwcGiCpfY-aFXxOg_KLhzIx4AcF0",
+    "expire_date": "2026-11-10T18:38:11.464Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "9sa8u98vd9v6od4cmqs7wbwc9nq24as2",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-xbuhpOcMltde4wBypDipEHeHSCmgfTPzXiLEba1h67yEKYuz0OL0u1FMD247yPfYbrNMc1uXieSuyIN2eZ0zPy-H-3dQY6_fetS6gIGCMSdr0SjwnE307A0CsVeaC4J1DlkVSuAdJiQaYNTWEQzi_QHTijdd:1x9Sl6:cyKJtsCgfjK5wU-1UuxT0HVFWt97BmMfbN_PA1kU22E",
+    "expire_date": "2026-10-07T19:36:00.475Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 1,
+  "fields": {
+    "usuario": [
+      "administrador_1"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.527Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 2,
+  "fields": {
+    "usuario": [
+      "administrador_2"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.529Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 3,
+  "fields": {
+    "usuario": [
+      "encargado_1"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.531Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 4,
+  "fields": {
+    "usuario": [
+      "encargado_2"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.532Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 5,
+  "fields": {
+    "usuario": [
+      "cajero_1"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.534Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 6,
+  "fields": {
+    "usuario": [
+      "cajero_2"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.535Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 7,
+  "fields": {
+    "usuario": [
+      "almacenista_1"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.537Z"
+  }
+},
+{
+  "model": "usuarios.perfilusuario",
+  "pk": 8,
+  "fields": {
+    "usuario": [
+      "almacenista_2"
+    ],
+    "telefono": "",
+    "fecha_alta": "2026-10-09T18:12:58.539Z"
+  }
+}
+]

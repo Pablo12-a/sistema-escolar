@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block titulo %}Sistema de gestión escolar{% endblock %}
+
+{% block descripcion %}
+    <p>Consulta de un vistazo la información académica y abre las herramientas del TecNM Campus Apizaco.</p>
+{% endblock %}
+
+{% block contenido %}
+    <section class="dashboard-welcome" aria-label="Bienvenida">
+        {% if user.is_authenticated %}
+            <h2>¡Hola, {{ user.get_username }}!</h2>
+        {% else %}
+            <h2>¡Bienvenido al Portal Escolar!</h2>
+        {% endif %}
+        <p>Tu panel de acceso a la gestión escolar, inscripciones y acompañamiento académico.</p>
+    </section>
+
+    <section class="mb-4" aria-labelledby="resumen-heading">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+                <h2 class="h4 mb-1" id="resumen-heading">Resumen del portal</h2>
+                <p class="text-secondary mb-0">Registros disponibles en el sistema.</p>
+            </div>
+            {% if user.is_staff %}
+                <span class="badge text-bg-primary"><i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>Vista de personal</span>
+            {% endif %}
+        </div>
+        <div class="row g-3">
+            {% for stat in dashboard_stats %}
+                <div class="col-6 col-lg-3">
+                    <article class="card h-100 shadow-sm border-0">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <span class="module-icon text-{{ stat.color }} bg-{{ stat.color }}-subtle">
+                                <i class="fa-solid {{ stat.icon }}" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <div class="h3 mb-0">{{ stat.value }}</div>
+                                <div class="small text-secondary">{{ stat.label }}</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section aria-labelledby="accesos-heading">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+            <div>
+                <h2 class="h4 mb-1" id="accesos-heading">Accesos y herramientas</h2>
+                <p class="text-secondary mb-0">Abre una sección para ver sus opciones sin salir del panel.</p>
+            </div>
+            <div class="input-group flex-grow-1" style="max-width: 360px">
+                <span class="input-group-text" id="dashboard-search-icon">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </span>
+                <input
+                    class="form-control"
+                    id="dashboardSearch"
+                    type="search"
+                    placeholder="Buscar una herramienta..."
+                    aria-label="Buscar una herramienta"
+                    aria-describedby="dashboard-search-icon"
+                >
+            </div>
+        </div>
+
+        <div class="row g-3" id="dashboardModules">
+            <div class="col-12 col-md-6 col-xxl-3 dashboard-module">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="module-icon mb-3"><i class="fa-solid fa-list" aria-hidden="true"></i></span>
+                        <h3 class="h5">Catálogos académicos</h3>
+                        <p class="text-secondary">Explora carreras, planes, materias y grupos escolares.</p>
+                        <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardCatalogs" aria-expanded="false" aria-controls="dashboardCatalogs">
+                            <i class="fa-solid fa-chevron-down me-1" aria-hidden="true"></i>Ver opciones
+                        </button>
+                        <div class="collapse mt-3" id="dashboardCatalogs">
+                            <div class="list-group list-group-flush">
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'catalogos:listarCarreras' %}">Carreras <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'catalogos:listaPlanes' %}">Planes de estudio <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'catalogos:listaMaterias' %}">Materias <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'catalogos:listaGrupos' %}">Grupos <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="btn btn-primary btn-sm mt-3" href="{% url 'catalogos:index' %}">Abrir catálogos</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-xxl-3 dashboard-module">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="module-icon mb-3"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span>
+                        <h3 class="h5">Estudiantes e inscripción</h3>
+                        <p class="text-secondary">Accede al padrón estudiantil y a la información de inscripción.</p>
+                        <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardEnrollment" aria-expanded="false" aria-controls="dashboardEnrollment">
+                            <i class="fa-solid fa-chevron-down me-1" aria-hidden="true"></i>Ver opciones
+                        </button>
+                        <div class="collapse mt-3" id="dashboardEnrollment">
+                            <div class="list-group list-group-flush">
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'inscripcion:estudiantes' %}">Consultar estudiantes <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'inscripcion:nuevoEstudiante' %}">Registrar estudiante <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'inscripcion:nueva' %}">Iniciar inscripción <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'inscripcion:requisitos' %}">Consultar requisitos <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'inscripcion:estado' %}">Consultar estado <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                            </div>
+                            <a class="btn btn-primary btn-sm mt-3" href="{% url 'inscripcion:index' %}">Abrir inscripción</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-xxl-3 dashboard-module">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="module-icon mb-3"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+                        <h3 class="h5">Tutorías</h3>
+                        <p class="text-secondary">Consulta las opciones de acompañamiento académico.</p>
+                        <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardTutoring" aria-expanded="false" aria-controls="dashboardTutoring">
+                            <i class="fa-solid fa-chevron-down me-1" aria-hidden="true"></i>Ver opciones
+                        </button>
+                        <div class="collapse mt-3" id="dashboardTutoring">
+                            <div class="list-group list-group-flush">
+                                <a class="list-group-item list-group-item-action px-0" href="{% url 'tutorias:index' %}">Información de tutorías <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                {% if user.is_staff %}
+                                    <a class="list-group-item list-group-item-action px-0" href="{% url 'tutorias:sesiones' %}">Administrar sesiones <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                    <a class="list-group-item list-group-item-action px-0" href="{% url 'tutorias:nuevaSesion' %}">Registrar sesión <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                    <a class="list-group-item list-group-item-action px-0" href="{% url 'tutorias:personal' %}">Directorio docente <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                {% else %}
+                                    <div class="small text-secondary py-2">La administración de sesiones y del directorio docente requiere acceso autorizado.</div>
+                                {% endif %}
+                            </div>
+                            <a class="btn btn-primary btn-sm mt-3" href="{% url 'tutorias:index' %}">Abrir tutorías</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-xxl-3 dashboard-module">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="module-icon mb-3"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                        <h3 class="h5">Cuenta y usuarios</h3>
+                        <p class="text-secondary">Inicia sesión o crea una cuenta para acceder al portal.</p>
+                        <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardUsers" aria-expanded="false" aria-controls="dashboardUsers">
+                            <i class="fa-solid fa-chevron-down me-1" aria-hidden="true"></i>Ver opciones
+                        </button>
+                        <div class="collapse mt-3" id="dashboardUsers">
+                            <div class="list-group list-group-flush">
+                                {% if user.is_authenticated %}
+                                    <div class="list-group-item px-0">Sesión iniciada como <strong>{{ user.get_username }}</strong></div>
+                                    {% if user.is_staff %}
+                                        <a class="list-group-item list-group-item-action px-0" href="{% url 'usuarios:perfiles' %}">Administrar perfiles <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                    {% endif %}
+                                {% else %}
+                                    <a class="list-group-item list-group-item-action px-0" href="{% url 'usuarios:index' %}">Iniciar sesión <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                    <a class="list-group-item list-group-item-action px-0" href="{% url 'usuarios:registro' %}">Crear cuenta <i class="fa-solid fa-arrow-up-right-from-square float-end small mt-1" aria-hidden="true"></i></a>
+                                {% endif %}
+                            </div>
+                            <a class="btn btn-primary btn-sm mt-3" href="{% url 'usuarios:index' %}">Abrir cuenta</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div class="alert alert-secondary mt-3 d-none" id="dashboardEmpty" role="status">
+            No se encontraron herramientas con ese nombre.
+        </div>
+    </section>
+
+    <script>
+        const dashboardSearch = document.getElementById('dashboardSearch');
+        const dashboardModules = Array.from(document.querySelectorAll('.dashboard-module'));
+        const dashboardEmpty = document.getElementById('dashboardEmpty');
+
+        dashboardSearch.addEventListener('input', () => {
+            const query = dashboardSearch.value.trim().toLocaleLowerCase();
+            let visibleModules = 0;
+
+            dashboardModules.forEach((module) => {
+                const matches = module.textContent.toLocaleLowerCase().includes(query);
+                module.classList.toggle('d-none', !matches);
+                if (matches) visibleModules += 1;
+            });
+
+            dashboardEmpty.classList.toggle('d-none', visibleModules !== 0);
+        });
+    </script>
+{% endblock %}

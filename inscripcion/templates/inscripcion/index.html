@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Inscripciones{% endblock %}
+
+{% block titulo %}Inscripciones{% endblock %}
+
+{% block descripcion %}
+    <p>Información para los procesos escolares del {{ campus|default:"TecNM Campus Apizaco" }}.</p>
+{% endblock %}
+
+{% block contenido %}
+    <h2>Acciones de inscripción</h2>
+    <ul class="submenu">
+        <li><a class="btn btn-outline-primary" href="{% url 'inscripcion:estudiantes' %}">Administrar estudiantes</a></li>
+        <li><a href="{% url 'inscripcion:nueva' %}">Iniciar inscripción</a></li>
+        <li><a href="{% url 'inscripcion:requisitos' %}">Consultar requisitos</a></li>
+        <li><a href="{% url 'inscripcion:estado' %}">Consultar estado</a></li>
+    </ul>
+    {% if accion_seleccionada %}
+        <section class="action-panel" aria-live="polite">
+            <h2>{{ accion_seleccionada.titulo }}</h2>
+            <p>{{ accion_seleccionada.descripcion }}</p>
+            <h3>¿Qué puedes hacer?</h3>
+            <ul>
+                {% for paso in accion_seleccionada.pasos %}
+                    <li>{{ paso }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+    <img
+        class="inscription-image"
+        src="https://portal.ine.mx/wp-content/uploads/2019/07/Despen-Tutorial1-Registro.png"
+        alt="Ilustración de apoyo para el proceso de registro e inscripción"
+        loading="lazy"
+    >
+{% endblock %}

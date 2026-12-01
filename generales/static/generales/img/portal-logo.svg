@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">Portal Escolar</title>
+  <rect width="240" height="240" rx="48" fill="#eef0ff"/>
+  <path d="M120 35 35 82v14h170V82z" fill="#4f46e5"/>
+  <path d="M51 107h138v14H51zm-10 90h158v14H41z" fill="#3730a3"/>
+  <path d="M62 128h22v55H62zm47 0h22v55h-22zm47 0h22v55h-22z" fill="#818cf8"/>
+  <circle cx="120" cy="78" r="9" fill="#fff"/>
+</svg>
